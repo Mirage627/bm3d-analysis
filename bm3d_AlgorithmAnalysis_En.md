@@ -7,9 +7,11 @@ Divide the input image of size $H×W$ into blocks of $N×N$, take a step size $N
 ### Grouping: (Finding similar patches)
 #### Calculate the distance between patches
 Naturally, we use the L2 norm to calculate the "block distance" of all blocks respectively (that is, the sum of squared differences of pixel values at the same relative position of each block):
+
 $$
 d(\mathbf{Z}_{x_R}, \mathbf{Z}_x) = \frac{1}{N_1^2} \sum_{i=1}^{N_1} \sum_{j=1}^{N_1} \left( \mathbf{Z}_{x_R}(i, j) - \mathbf{Z}_x(i, j) \right)^2
 $$
+
 Where, ${Z}_{x_R}$ is the currently processed patch, $x_R$ is the coordinate of the patch center position, ${Z}_{x}$ is the patch to be traversed, and the double-layer summation achieves the effect of traversal
 
 But there is still a problem. In this equation, we use noise blocks (because we only have noise blocks). The variance of noise is not the same, which will affect the variance (i.e., similarity) of noise-free patches. Some blocks may be similar, but the noise produces different variances in the two blocks, causing their distance to exceed the threshold and be judged as dissimilar blocks.
